@@ -12,44 +12,51 @@ source:
 build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv
-  number: 0
+  number: 1
+  entry_points:
+    - pypots-cli = pypots.cli.pypots_cli:main
 
 requirements:
   host:
     - python {{ python_min }}
-    - setuptools
+    - setuptools >=71
     - pip
   run:
     - python >={{ python_min }}
+    - click
+    - einops
+    - filelock
     - h5py
-    - tqdm
+    - matplotlib-base
     - numpy
+    - optuna
+    - packaging
+    - pandas
+    - safetensors >=0.4.3
+    - scikit-learn
     - scipy
     - sympy
-    - einops
-    - pandas
-    - pyarrow
-    - requests
-    - seaborn
-    - matplotlib
     - tensorboard
-    - scikit-learn
-    - transformers
+    - transformers <=4.57.6
     - pytorch >=1.10.0
-    - tsdb >=0.7.1
+    - tsdb >=0.8
     - pygrinder >=0.7
-    - benchpots >=0.4
-    - ai4ts
+    - benchpots >=1
+    - ai4ts >=0.2
 
 test:
   requires:
     - python {{ python_min }}
+    - pip
   imports:
     - pypots
+  commands:
+    - pip check
+    - pypots-cli --help
 
 about:
   home: https://github.com/WenjieDu/PyPOTS
-  summary: a Python toolbox for machine learning on Partially-Observed Time Series
+  summary: A Python Toolbox for Unified Analysis of Real-World Time Series
   description: |
     PyPOTS is born to become a handy toolbox that is going to make data mining on POTS easy rather than tedious, 
     to help engineers and researchers focus more on the core problems in their hands rather than on how to deal 
